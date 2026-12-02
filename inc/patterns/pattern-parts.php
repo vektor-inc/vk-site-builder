@@ -75,7 +75,7 @@ const VKSB_VK_BUTTON_STYLES = array(
  *
  * @param string $text  ボタンの文字（翻訳済み・エスケープ前）.
  * @param string $style 色の種類. VKSB_VK_BUTTON_STYLES のキー.
- * @param string $align 揃え. left / center / right.
+ * @param string $align 揃え. left / center / right / block（幅いっぱい）.
  * @param string|null $icon 文字の後ろに付けるアイコン（Font Awesome の名前. 例: fa-download）. null なら色の種類の既定（塗りは矢印、線は無し）.
  * @param string      $size 大きさ. lg / md.
  * @return string ブロックのマークアップ.
@@ -101,10 +101,12 @@ function vksb_vk_button( $text, $style = 'primary', $align = 'left', $icon = nul
 	// VK Blocks はボタンの下に余白を付ける. 下の余白はスペーサーで付けるので 0 にする.
 	$attrs['className'] = 'vk_block-margin-0--margin-bottom';
 	$icon_html = $settings['arrow'] ? '<i class="fa-solid ' . esc_attr( $icon ) . ' vk_button_link_after"></i>' : '';
+	// 幅いっぱいのボタンでは、VK Blocks はリンクに btn-block を付ける.
+	$block_class = 'block' === $align ? ' btn-block' : '';
 
 	return '<!-- wp:vk-blocks/button ' . serialize_block_attributes( $attrs ) . ' -->' . "\n"
 		. '<div class="wp-block-vk-blocks-button vk_button vk_button-color-custom vk_button-align-' . esc_attr( $align ) . ' vk_block-margin-0--margin-bottom">'
-		. '<a class="vk_button_link btn ' . esc_attr( $settings['classes'] ) . ' btn-' . esc_attr( $size ) . '" role="button" aria-pressed="true" rel="noopener">'
+		. '<a class="vk_button_link btn ' . esc_attr( $settings['classes'] ) . ' btn-' . esc_attr( $size ) . $block_class . '" role="button" aria-pressed="true" rel="noopener">'
 		. '<div class="vk_button_link_caption"><span class="vk_button_link_txt">' . esc_html( $text ) . '</span>' . $icon_html . '</div>'
 		. '</a></div>' . "\n"
 		. '<!-- /wp:vk-blocks/button -->';
