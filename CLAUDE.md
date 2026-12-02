@@ -50,7 +50,7 @@
 - `split-rows`（左右の繰り返し）: 左右の組を、縦に 2 組以上重ねる。行ごとに左右を入れ替えるものも、入れ替えないものも含む
   - 例: `feature-alternating`、`voice-photo-rows`、`feature-offset-bg-rows`
 - `grid`（並び）: 同じ形の項目を、横に 2 つ以上並べる（カード、タイル、プラン、横に並んだステップ、2 列の一覧など）
-  - 例: `list-icon-cards`、`price-plan-cards`、`voice-cards`、`flow-steps-columns`
+  - 例: `list-icon-cards`、`price-plan-cards`、`voice-cards`、`flow-number-cards`
 
 ##### 見分け方
 
